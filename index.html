@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZR HOSTING | Minecraft Hosting</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;color:white;font-family:Arial,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#111;border-bottom:1px solid #b21d1d}
+.logo{font-size:25px;font-weight:bold;color:#ff3030}
+button{background:#e52323;color:white;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:90px 20px}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero h1 span{color:#ff3030}
+.hero p{color:#bbb;margin-bottom:25px}
+section{padding:45px 7%;text-align:center}
+h2{margin-bottom:25px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:#141414;border:1px solid #8f2020;padding:25px;border-radius:12px}
+.card h3{color:#ff3838;margin-bottom:15px}
+.price{font-size:27px;margin:15px}
+.card p{color:#bbb;margin:10px}
+.auth{max-width:400px;margin:20px auto;background:#141414;padding:25px;border-radius:12px}
+input,select{width:100%;padding:13px;margin:10px 0;background:#080808;color:white;border:1px solid #555;border-radius:6px}
+#order-page,#dashboard{display:none}
+footer{text-align:center;padding:25px;color:#888;background:#111}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ZR HOSTING</div>
+<button onclick="show('login')">LOGIN</button>
+</header>
+
+<div class="hero">
+<h1>POWER YOUR <span>MINECRAFT</span> WORLD</h1>
+<p>Premium Minecraft Server Hosting</p>
+<button onclick="show('plans')">GET STARTED</button>
+</div>
+
+<section id="plans">
+<h2>OUR HOSTING PLANS</h2>
+<div class="plans">
+<div class="card">
+<h3>STARTER</h3>
+<div class="price">₹99 / Month</div>
+<p>2GB RAM</p><p>Basic Support</p>
+<button onclick="buy(99)">ORDER NOW</button>
+</div>
+<div class="card">
+<h3>PRO</h3>
+<div class="price">₹199 / Month</div>
+<p>4GB RAM</p><p>Priority Support</p>
+<button onclick="buy(199)">ORDER NOW</button>
+</div>
+<div class="card">
+<h3>ULTIMATE</h3>
+<div class="price">₹299 / Month</div>
+<p>6GB RAM</p><p>Premium Support</p>
+<button onclick="buy(299)">ORDER NOW</button>
+</div>
+</div>
+</section>
+
+<section id="order-page">
+<h2>PLACE YOUR ORDER</h2>
+<div class="auth">
+<form id="order-form">
+<input id="customer-name" placeholder="Your Name" required>
+<input id="customer-email" type="email" placeholder="Your Email" required>
+<select id="hosting-plan">
+<option value="99">Starter - ₹99</option>
+<option value="199">Pro - ₹199</option>
+<option value="299">Ultimate - ₹299</option>
+</select>
+<h3 id="order-price">₹99 / Month</h3>
+<button type="submit">PLACE ORDER</button>
+</form>
+</div>
+</section>
+
+<section id="login">
+<h2>LOGIN / SIGNUP DEMO</h2>
+<div class="auth">
+<input placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="alert('Login is a demo only!')">LOGIN</button>
+<p style="color:#aaa;margin-top:15px">Demo only. No real account is created.</p>
+</div>
+</section>
+
+<section id="dashboard">
+<h2>WELCOME TO YOUR DASHBOARD</h2>
+<p>Your ZR HOSTING demo dashboard.</p>
+</section>
+
+<footer>© 2026 ZR HOSTING | All Rights Reserved</footer>
+
+<script>
+function show(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+function buy(price){
+document.getElementById("order-page").style.display="block";
+document.getElementById("hosting-plan").value=price;
+document.getElementById("order-price").textContent="₹"+price+" / Month";
+show("order-page");
+}
+document.getElementById("hosting-plan").addEventListener("change",function(){
+document.getElementById("order-price").textContent="₹"+this.value+" / Month";
+});
+document.getElementById("order-form").addEventListener("submit",function(e){
+e.preventDefault();
+alert("Demo order submitted! No payment or server has been created.");
+});
+</script>
+</body>
+</html>
